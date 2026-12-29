@@ -16,6 +16,10 @@ Each project lives in a dated folder under `projects/` and contains its own runn
 
 Experiments are AI-assisted and reviewed through reproducible execution; no proprietary employer/client material or private datasets are included. Verify dependencies and dataset licenses before reuse.
 
+## Flagship research toolkit
+
+[QML Bench](flagship/qml-bench/README.md) — reproducible quantum fidelity-kernel comparisons against classical baselines. Initial version 0.1.0 includes a tested implementation, 48 measured runs and a [research article](flagship/qml-bench/ARTICLE.md). Updated weekly as meaningful experiments are completed.
+
 ## Experiment index
 
 New entries are added after successful local tests. Each folder is independently reproducible.
