@@ -26,5 +26,6 @@ New entries are added after successful local tests. Each folder is independently
 
 | Date (IST) | Experiment | Technical article |
 | --- | --- | --- |
+| 2026-12-30 | [Conformal regression under distribution shift](projects/2026-12-30-conformal-regression/README.md) | [Why 90% coverage is not enough](projects/2026-12-30-conformal-regression/ARTICLE.md) |
 
 [Professional profile](https://github.com/ZayDest) · [LinkedIn](https://www.linkedin.com/in/abdul-zaid-0b39a3160/)
