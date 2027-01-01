@@ -1,0 +1,92 @@
+{
+  "counts": {
+    "lexical_recency": {
+      "exact_evidence_correct": 160,
+      "inapplicable_citation_queries": 240,
+      "joint_correct": 160,
+      "non_exact_answer_assertions": 320,
+      "post_cutoff_citations": 74,
+      "state_value_correct": 240
+    },
+    "publication_cutoff": {
+      "exact_evidence_correct": 200,
+      "inapplicable_citation_queries": 200,
+      "joint_correct": 200,
+      "non_exact_answer_assertions": 280,
+      "post_cutoff_citations": 0,
+      "state_value_correct": 280
+    },
+    "temporal_resolver": {
+      "exact_evidence_correct": 480,
+      "inapplicable_citation_queries": 0,
+      "joint_correct": 480,
+      "non_exact_answer_assertions": 0,
+      "post_cutoff_citations": 0,
+      "state_value_correct": 480
+    }
+  },
+  "joint_correct_by_scenario": {
+    "announced future version": {
+      "lexical_recency": 0,
+      "publication_cutoff": 0,
+      "temporal_resolver": 40
+    },
+    "before first valid date": {
+      "lexical_recency": 0,
+      "publication_cutoff": 0,
+      "temporal_resolver": 40
+    },
+    "corroboration": {
+      "lexical_recency": 0,
+      "publication_cutoff": 0,
+      "temporal_resolver": 40
+    },
+    "effective boundary": {
+      "lexical_recency": 40,
+      "publication_cutoff": 40,
+      "temporal_resolver": 40
+    },
+    "equal precedence conflict": {
+      "lexical_recency": 0,
+      "publication_cutoff": 0,
+      "temporal_resolver": 40
+    },
+    "expired with no replacement": {
+      "lexical_recency": 0,
+      "publication_cutoff": 0,
+      "temporal_resolver": 40
+    },
+    "future publication": {
+      "lexical_recency": 0,
+      "publication_cutoff": 40,
+      "temporal_resolver": 40
+    },
+    "higher precedence resolution": {
+      "lexical_recency": 40,
+      "publication_cutoff": 40,
+      "temporal_resolver": 40
+    },
+    "known correction": {
+      "lexical_recency": 40,
+      "publication_cutoff": 40,
+      "temporal_resolver": 40
+    },
+    "same-value wrong citation": {
+      "lexical_recency": 0,
+      "publication_cutoff": 0,
+      "temporal_resolver": 40
+    },
+    "withdrawn": {
+      "lexical_recency": 40,
+      "publication_cutoff": 40,
+      "temporal_resolver": 40
+    },
+    "wrong scope only": {
+      "lexical_recency": 0,
+      "publication_cutoff": 0,
+      "temporal_resolver": 40
+    }
+  },
+  "n_cases": 480,
+  "seeds": 40
+}

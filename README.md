@@ -27,7 +27,7 @@ New entries are added after successful local tests. Each folder is independently
 | Date (IST) | Experiment | Technical article |
 | --- | --- | --- |
 | 2026-12-30 | [Conformal regression under distribution shift](projects/2026-12-30-conformal-regression/README.md) | [Why 90% coverage is not enough](projects/2026-12-30-conformal-regression/ARTICLE.md) |
-
 | 2026-12-31 | [Delayed-label coverage audit](projects/2026-12-31-delayed-label-audit/README.md) | [The dashboard says 96.88% coverage](projects/2026-12-31-delayed-label-audit/ARTICLE.md) |
+| 2027-01-01 | [Temporal evidence audit for retrieval-augmented QA](projects/2027-01-01-temporal-evidence-audit/README.md) | [The answer is correct. Is the evidence valid at that date?](projects/2027-01-01-temporal-evidence-audit/ARTICLE.md) |
 
 [Professional profile](https://github.com/ZayDest) · [LinkedIn](https://www.linkedin.com/in/abdul-zaid-0b39a3160/)
