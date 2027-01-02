@@ -1,6 +1,6 @@
 # QML Bench — Independent Quantum Kernel Benchmark
 
-**Version 0.1.0 | CPU simulation | reproducible research**
+**Version 0.2.0 | CPU simulation | reproducible research**
 
 A small open-source benchmarking toolkit for testing whether quantum-style feature encodings bring useful inductive biases compared with classical machine learning. It intentionally makes no quantum advantage claim.
 
@@ -28,7 +28,7 @@ A quick smoke run:
 python benchmark.py --samples 80 --seeds 11 --datasets xor --output smoke.json
 ```
 
-## Protocol
+## Version 0.1.0 protocol (preserved)
 
 - Four reproducible 2D synthetic classification tasks: linear, XOR, radial and shuffled-label control; 10% label noise.
 - 240 observations per task and seed, stratified 75% train / 25% holdout; seeds 11, 29 and 53.
@@ -37,7 +37,7 @@ python benchmark.py --samples 80 --seeds 11 --datasets xor --output smoke.json
 - Report test accuracy, balanced accuracy and F1; holdout scores never select hyperparameters.
 - Exact CPU state-vector representation: 2^d amplitudes and dense kernel computation, with a 10-feature guard. This is not an efficient quantum simulation for large dimensions.
 
-## Observed results
+## Version 0.1.0 observed results (preserved)
 
 Mean holdout balanced accuracy ± sample standard deviation across 3 independent seeds. Full per-seed metrics, parameters, timings and environment are saved in [results.json](results.json).
 
@@ -50,18 +50,45 @@ Mean holdout balanced accuracy ± sample standard deviation across 3 independent
 
 **Interpretation:** nonlinear models help on designed nonlinear tasks. Pairwise phase outscored the particular tuned RBF baseline on XOR, but not on radial, and the product map performed similarly. Three seeds and tiny synthetic data are not enough to establish a statistically reliable superiority or practical quantum advantage. The shuffled control is approximately chance-level across runs.
 
+## Version 0.2.0: stronger classical baseline and paired uncertainty
+
+Release date: January 2, 2027. The original CLI, 0.1.0 results and article remain intact. Run the expanded benchmark separately:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python expanded_benchmark.py --output-dir .
+```
+
+30 fresh synthetic seeds (1000–1029), each with 240 observations per task, 75/25 stratified split and 3 inner stratified folds. Models share data splits and fold-local scaling; the new degree-2 polynomial SVC uses coef0=1, C and gamma in {0.1, 1, 10}. Nine candidates, like the other nonlinear methods. Five models × four tasks × 30 seeds = 600 held-out model scores (not 600 independent samples). The original seeds 11/29/53 were development evidence and are excluded.
+
+Mean held-out balanced accuracy:
+
+| Task | Linear | RBF | Quadratic | Product phase | Pairwise phase |
+|---|---:|---:|---:|---:|---:|
+| linear | 87.67% | 86.77% | 87.15% | 87.41% | 87.19% |
+| xor | 52.90% | 84.90% | 82.16% | 83.97% | 85.01% |
+| radial | 51.00% | 84.10% | 85.80% | 84.46% | 83.86% |
+| shuffled | 51.93% | 50.65% | 49.81% | 51.04% | 49.94% |
+
+The earlier three-seed XOR pairwise-phase advantage over RBF did not persist at the same size: in the fresh experiment it was +0.11 percentage points, with a paired 95% bootstrap interval from −1.08 to +1.26 points. Quadratic SVC performed best on radial among these models; pairwise phase outscored quadratic on XOR but was essentially tied with RBF in mean. The results are CPU-simulated, synthetic, and not a quantum advantage claim.
+
+See [expanded research note](ARTICLE_v0.2.md), [all 600 scores](results_v0.2.csv) and [summary with paired intervals](summary_v0.2.json). 15 automated tests passed. Intervals resample seed-matched differences within each task and describe Monte Carlo uncertainty of this generator, not external replication or a multiplicity-adjusted hypothesis test. Do not pool tasks.
+
 ## Files
 
 - `benchmark.py` — data synthesis, exact phase-state kernels, inner-CV benchmark and JSON reporting
 - `test_benchmark.py` — 9 tests including kernel PSD, analytic product overlap, normalization, negative control and end-to-end evaluations
 - `requirements.txt` — pinned directly used dependencies
 - `results.json` — 48 actual evaluated model runs
-- [Technical article](ARTICLE.md) — why honest baseline comparisons matter
+- [Technical article](ARTICLE.md) — why honest baseline comparisons matter (0.1)
+- `expanded_benchmark.py` — 0.2 runner, preserved default registry and new comparator
+- `test_expanded_benchmark.py` — six additional tests
+- `results_v0.2.csv`, `summary_v0.2.json` — separate fresh results and paired uncertainty
+- [Version 0.2 research note](ARTICLE_v0.2.md)
 
 ## Roadmap
 
-1. Add uncertainty estimates and more seeds with explicit test-set isolation.
-2. Compare with polynomial kernels and tuned classical random features.
+1. Completed in 0.2: additional prespecified seeds, paired uncertainty and a quadratic comparator.
+2. Later: tuned classical random features; avoid reusing the 0.2 seeds to test post-hoc hypotheses.
 3. Add independent scientific datasets with verified public licenses; document preprocessing parity.
 4. Simulate finite-shot estimates and noise, including kernel PSD diagnostics.
 5. Add experiment configuration files and continuous validation.

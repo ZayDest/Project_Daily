@@ -76,12 +76,12 @@ def model_specs():
         "pairwise_phase": {"svc__kernel": [FidelityKernel(s,True) for s in scales], "svc__C": c},
     }
 
-def evaluate(dataset, n, seed):
+def evaluate(dataset, n, seed, specs=None):
     X, y = make_dataset(dataset, n, seed)
     Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.25, stratify=y, random_state=seed)
     cv = StratifiedKFold(n_splits=3, shuffle=True, random_state=seed)
     rows = []
-    for model, grid in model_specs().items():
+    for model, grid in (model_specs() if specs is None else specs).items():
         # Fitting inside each CV fold is essential: never scale on held-out data.
         pipeline = Pipeline([("scale", StandardScaler()), ("svc", SVC())])
         search = GridSearchCV(pipeline, grid, scoring="balanced_accuracy", cv=cv, refit=True, n_jobs=1)
@@ -98,10 +98,10 @@ def evaluate(dataset, n, seed):
                      "best_params":best,"elapsed_seconds":round(elapsed,6)})
     return rows
 
-def summarize(rows):
+def summarize(rows, specs=None):
     result = []
     for dataset in sorted({r["dataset"] for r in rows}):
-        for model in model_specs():
+        for model in (model_specs() if specs is None else specs):
             subset = [r for r in rows if r["dataset"]==dataset and r["model"]==model]
             if not subset:
                 continue

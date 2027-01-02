@@ -18,7 +18,7 @@ Experiments are AI-assisted and reviewed through reproducible execution; no prop
 
 ## Flagship research toolkit
 
-[QML Bench](flagship/qml-bench/README.md) — reproducible quantum fidelity-kernel comparisons against classical baselines. Initial version 0.1.0 includes a tested implementation, 48 measured runs and a [research article](flagship/qml-bench/ARTICLE.md). Updated weekly as meaningful experiments are completed.
+[QML Bench](flagship/qml-bench/README.md) — reproducible quantum fidelity-kernel comparisons against classical baselines. Version 0.2.0 adds a tuned quadratic SVC and 600 fresh, paired-seed synthetic evaluations ([research note](flagship/qml-bench/ARTICLE_v0.2.md)); the original 0.1.0 benchmark and 48 results remain available. Updated weekly as meaningful experiments are completed.
 
 ## Experiment index
 
